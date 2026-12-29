@@ -48,7 +48,12 @@ h1 em{font-style:normal;font-weight:780;color:var(--gold)}
 #choice{justify-content:center;gap:19px;margin-top:8px}
 #choice button{color:#195b5f;font-size:14px;font-weight:780;gap:6px;min-height:39px}
 #stories,#games,footer{max-width:1150px;margin-inline:auto}
-#stories{padding-top:clamp(52px,6vw,88px)}
+.puzzle{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:20px;width:min(1090px,90%);margin:28px auto 0;border-block:1px solid var(--edge);padding:13px 0}
+.puzzle img{object-fit:cover;border-radius:8px}
+.puzzle strong{display:block;font:700 clamp(18px,1.65vw,23px)/1.18 var(--serif);letter-spacing:-.023em;margin-top:4px;text-wrap:pretty}
+.puzzle b{color:var(--gold);font-size:15px}
+.puzzle:hover b{text-decoration:underline;text-underline-offset:4px}
+#stories{padding-top:clamp(42px,4vw,62px)}
 .listing{justify-content:space-between;gap:16px;align-items:flex-end}
 .listing h2{font-size:clamp(34px,4.1vw,58px);margin-top:12px}
 #search{width:min(284px,33vw);border:1px solid #7f9ea886;background:#0a2034;border-radius:13px;padding:0 15px;gap:13px;color:var(--aqua)}
@@ -98,6 +103,9 @@ footer{padding:43px 0 48px;justify-content:space-between;font-size:15px;gap:18px
   #games a>div{padding:16px}
 }
 @media(max-width:800px){
+  .puzzle{width:94%;grid-template-columns:auto 1fr;gap:7px 16px;margin-top:22px}
+  .puzzle img{width:clamp(67px,21vw,120px);height:100%;max-height:110px;grid-row:1/3}
+  .puzzle b{grid-column:2;font-size:14px}
   header{min-height:76px}
   .brand{font-size:20px}
   #postcard{background-position:53% 50%}

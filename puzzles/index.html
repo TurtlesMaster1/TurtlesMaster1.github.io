@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8e9">
+<title>The Puzzle Desk | 100 prisoners, random walks and card shuffles</title>
+<meta name="description" content="Try three interactive probability puzzles from The explainer. Test the 100 prisoners strategy, compare 2D and 3D random walks, and see what a riffle shuffle leaves behind.">
+<link rel="canonical" href="https://nathanxing.me/puzzles/">
+<meta property="og:title" content="The Puzzle Desk · Three bets against your intuition">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Could you free 100 prisoners? Pick an answer, run an experiment and see what happens.">
+<meta property="og:image" content="https://nathanxing.me/puzzles/desk.webp">
+<meta property="og:image:alt" content="A letter box, a bird and a fan of playing cards at the puzzle desk.">
+<meta property="og:url" content="https://nathanxing.me/puzzles/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../town/duck.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="../town/fonts/fraunces.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="desk.css">
+<script src="experiments.js" defer></script>
+<script src="desk.js" defer></script>
+</head>
+<body>
+<svg class="sprites" aria-hidden="true">
+  <symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-6-7 7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.85c0-1.57 1.45-2.14 2.56-1.48l12.1 7.14a1.7 1.7 0 0 1 0 2.98l-12.1 7.14C7.45 21.29 6 20.72 6 19.15Z"/></symbol>
+  <symbol id="drawers" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M10 7h4m-4 9h4"/></symbol>
+  <symbol id="trail" viewBox="0 0 24 24"><path d="M4 17V9h6v4h5V4h5m-3-2 3 2-3 3"/><circle cx="4" cy="19" r="2"/></symbol>
+  <symbol id="deck" viewBox="0 0 24 24"><path d="m7 18-4-1L6 3l11 2-1 3"/><rect x="9" y="8" width="12" height="14" rx="2"/><path d="m15 12 2 3-2 3-2-3z"/></symbol>
+</svg>
+<header>
+  <a href="https://www.youtube.com/@theexplainer-d8h" target="_blank" rel="noopener noreferrer" class="brand"><img alt="" width="38" height="38" src="../town/duck.svg">The explainer</a>
+  <div><a href="../stories/">Stories</a><a class="follow" href="https://www.youtube.com/@theexplainer-d8h" target="_blank" rel="noopener noreferrer">Subscribe<span> on YouTube</span> ↗</a></div>
+</header>
+<main>
+ <div class="heading">
+  <h1>The Puzzle Desk</h1>
+  <p>Make a guess. Run the numbers.<br>Then watch the full explanation.</p>
+ </div>
+ <nav aria-label="Choose a puzzle">
+   <a href="#boxes"><svg aria-hidden="true"><use href="#drawers"/></svg>100 boxes</a>
+   <a href="#walks"><svg aria-hidden="true"><use href="#trail"/></svg>Random walks</a>
+   <a href="#cards"><svg aria-hidden="true"><use href="#deck"/></svg>Card shuffles</a>
+ </nav>
+ <noscript>Enable JavaScript to run the simulations. The explanations and video links below work without it.</noscript>
+<section class="case" id="boxes" aria-labelledby="q-boxes">
+ <div class="prompt">
+   <p class="eyebrow">Experiment 01 <span>⁄</span> 100 boxes</p>
+   <h2 id="q-boxes">Can all 100 get out?</h2>
+   <p>One hundred prisoners each have to find their own number in 100 shuffled boxes. Each can open 50 boxes. One miss, and everyone loses.</p>
+   <p class="ask">Start at the box with your number. Open it, then go to the box named on the slip. Repeat. How often does the whole group win?</p>
+   <div class="quiz" hidden>
+     <div class="choices" role="group" aria-label="Make a prediction">
+       <button type="button" data-choice="0" aria-pressed="false">Almost never</button>
+       <button type="button" data-choice="1" aria-pressed="false">About 31%</button>
+       <button type="button" data-choice="2" aria-pressed="false">About 90%</button>
+     </div>
+     <button type="button" class="run">Try 1,000 groups<svg aria-hidden="true"><use href="#go"/></svg></button>
+   </div>
+   <div class="movie"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=RENzf-pwN68"><span class="film"><svg aria-hidden="true"><use href="#play"/></svg></span><span><b>Watch on YouTube <i>· 5:43 ↗</i></b><span>100 prisoners, one loophole</span></span></a></div>
+ </div>
+ <div class="instrument" hidden>
+   <div class="chartbar"><span>One group · 100 boxes</span><span class="label"></span></div>
+   <div class="display" role="img"></div>
+   <div class="extra"></div>
+   <div class="reading" role="status"></div>
+ </div>
+ <details>
+   <summary>How it works</summary>
+   <p>The longest loop decides the outcome. A loop of 51 or more boxes defeats everyone on it. Each length from 51 to 100 has a 1-in-that-length chance of appearing, and two such loops can’t fit together. Subtract their chances from 1 and the group wins about 31.18% of the time.</p>
+   <a class="reference" target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/100_prisoners_problem">The 100 prisoners problem ↗</a>
+ </details>
+</section>
+<section class="case" id="walks" aria-labelledby="q-walks">
+ <div class="prompt">
+   <p class="eyebrow">Experiment 02 <span>⁄</span> Random walks</p>
+   <h2 id="q-walks">Who makes it back?</h2>
+   <p>A walker moves one block north, south, east or west at random. A bird can also fly one block up or down. Both start at home.</p>
+   <p class="ask">Give each of them 200 steps. Who is more likely to land exactly back where they started at least once?</p>
+   <div class="quiz" hidden>
+     <div class="choices" role="group" aria-label="Make a prediction">
+       <button type="button" data-choice="0" aria-pressed="false">The walker</button>
+       <button type="button" data-choice="1" aria-pressed="false">A tie</button>
+       <button type="button" data-choice="2" aria-pressed="false">The bird</button>
+     </div>
+     <button type="button" class="run">Try 1,000 of each<svg aria-hidden="true"><use href="#go"/></svg></button>
+   </div>
+   <div class="movie"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=c8KC_S17T6c"><span class="film"><svg aria-hidden="true"><use href="#play"/></svg></span><span><b>Watch on YouTube <i>· 4:50 ↗</i></b><span>A drunk man finds his way home. A drunk bird doesn’t.</span></span></a></div>
+ </div>
+ <div class="instrument" hidden>
+   <div class="chartbar"><span>Two sample paths · 200 steps</span><span class="label"></span></div>
+   <div class="display" role="img"></div>
+   <div class="extra"></div>
+   <div class="reading" role="status"></div>
+ </div>
+ <details>
+   <summary>How it works</summary>
+   <p>The bird has an extra direction to wander away in. Given unlimited time, a simple random walk on a square grid returns with probability 1. On a three-dimensional grid, the probability is about 34%. Those are long-run results. These experiments stop after a fixed number of steps.</p>
+   <a class="reference" target="_blank" rel="noopener noreferrer" href="https://mathworld.wolfram.com/PolyasRandomWalkConstants.html">Pólya’s random walk constants ↗</a>
+ </details>
+</section>
+<section class="case" id="cards" aria-labelledby="q-cards">
+ <div class="prompt">
+   <p class="eyebrow">Experiment 03 <span>⁄</span> Card shuffles</p>
+   <h2 id="q-cards">How good is one shuffle?</h2>
+   <p>Take a deck numbered 1 to 52. There are 51 neighbor pairs, from 1 followed by 2 to 51 followed by 52.</p>
+   <p class="ask">Cut the deck and riffle the two halves together once. On average, how many original pairs are still next to each other in the same order?</p>
+   <div class="quiz" hidden>
+     <div class="choices" role="group" aria-label="Make a prediction">
+       <button type="button" data-choice="0" aria-pressed="false">About 1</button>
+       <button type="button" data-choice="1" aria-pressed="false">About 8</button>
+       <button type="button" data-choice="2" aria-pressed="false">About 26</button>
+     </div>
+     <button type="button" class="run">Shuffle 500 decks<svg aria-hidden="true"><use href="#go"/></svg></button>
+   </div>
+   <div class="movie"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=FQcEQrpg1Xw"><span class="film"><svg aria-hidden="true"><use href="#play"/></svg></span><span><b>Watch on YouTube <i>· 6:04 ↗</i></b><span>How many shuffles until a deck is truly random?</span></span></a></div>
+ </div>
+ <div class="instrument" hidden>
+   <div class="chartbar"><span>One 52-card deck</span><span class="label"></span></div>
+   <div class="display" role="img"></div>
+   <div class="extra"></div>
+   <div class="reading" role="status"></div>
+ </div>
+ <details>
+   <summary>How it works</summary>
+   <p>The model makes a fair coin choice for each output position. The number of left choices gives the cut. Each packet keeps its internal order, so adjacent cards from the same packet stay consecutive. That gives about 25.5 ordered pairs after one shuffle, versus 51/52 on average in a uniform deck. Pair count is only one way to measure mixing.</p>
+   <a class="reference" target="_blank" rel="noopener noreferrer" href="https://pi.math.cornell.edu/~lsc/papers/chap5.pdf">Cornell notes on card shuffling ↗</a>
+ </details>
+</section>
+ <div class="footnote" hidden><button type="button" id="copy">Copy puzzle link</button><a id="next" href="#walks">Next puzzle →</a></div>
+ <p id="copied" role="status"></p>
+</main>
+<footer>
+ <div><strong>More from The explainer</strong><p>25 animated stories. Each town has one strange rule.</p></div>
+ <a href="../stories/">Visit Impossible Towns ↗</a>
+</footer>
+</body></html>
