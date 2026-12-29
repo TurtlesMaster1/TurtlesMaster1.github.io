@@ -160,6 +160,7 @@ function ending(){
  <img class="endingart" src="finale.webp" alt="Gerald watches the mayor balance three tiers of pink birthday cake on his head."><p>Under the icing, the mayor uses his one word for the day.</p><p><strong>“Again.”</strong></p>
  <p class="small">3 clues solved ${used?'· Hints used on '+used+(used===1?' clue':' clues'):'· No hints needed'}</p>
  <p class="follow">Want another town with a strange rule?<br><a href="https://www.youtube.com/@theexplainer-d8h" target="_blank" rel="noopener noreferrer">Subscribe to The explainer on YouTube&nbsp;↗</a></p>
+ <p>Gerald has 48 seconds to catch the last train.<br><a href="/rush/">Race across town in One Word Rush</a></p>
  <div class="actionrow"><button class="gold" data-action="share">${icon('share')} Share the case</button><button class="ghost" data-action="kit">${icon('book')} Game night edition</button></div>
  <p class="small" id="share-note" role="status"></p>
  <p class="small">Enjoyed the game? <a href="${tipURL}" target="_blank" rel="noopener noreferrer">Support the creator on Ko-fi</a></p></div></main>`;
