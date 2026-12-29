@@ -15,11 +15,12 @@
 <link rel="icon" href="../town/duck.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="../town/fonts/dm-sans.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../town/fonts/fraunces.woff2" crossorigin>
-<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="game.css?v=2">
 <script src="course.js" defer></script>
 <script src="race.js" defer></script>
-<script src="view.js" defer></script>
-<script src="game.js" defer></script>
+<script src="challenge.js" defer></script>
+<script src="view.js?v=2" defer></script>
+<script src="game.js?v=2" defer></script>
 </head>
 <body data-state="menu">
 <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -61,7 +62,7 @@
 </section>
 <section id="hud" hidden aria-label="Race status">
   <div id="dial"><svg><use href="#clock"/></svg><b id="timer">48.0</b><small>s</small></div>
-  <div id="line"><span id="track"><i></i><b></b><b></b><b></b></span><span class="details"><span id="stamp">0 / 3 postmarks</span><span id="bonus">0 / 6 letters</span></span></div>
+  <div id="line"><span id="track"><i></i><b></b><b></b><b></b><span id="ghost-marker" hidden aria-label="Replay position"></span></span><span class="details"><span id="stamp">0 / 3 postmarks</span><span id="bonus">0 / 6 letters</span></span></div>
 </section>
 <div id="message" role="status" hidden></div>
 <div id="count" aria-live="polite" hidden></div>
@@ -89,6 +90,11 @@
       </ul>
       <p class="keyboard controls">A / D or arrows to steer · Space to jump · E for your word · S to brake · Esc to pause</p>
       <p class="touch controls">Use the arrows on the left to steer. Tap Jump or your power on the right.</p>
+      <div class="replays">
+        <label><input type="checkbox" id="ghost-toggle" checked> Show the blue replay duck</label>
+        <p>Race your best run with each power or open a friend’s challenge. The blue dot tracks their progress. Shared links include game controls and time.</p>
+        <button type="button" id="coach">Race a sample run · 18.18s</button>
+      </div>
     </div>
     <div id="receipt" hidden>
       <div id="score"></div>
@@ -99,7 +105,13 @@
       <button id="back" class="secondary" hidden>Change word</button>
       <button id="share" class="secondary" hidden>Copy challenge</button>
     </div>
-    <div class="more" hidden><a href="../stories/">Pick a story</a><a href="../town/">Play the mystery</a><a href="https://www.youtube.com/@theexplainer-d8h" target="_blank" rel="noopener noreferrer">The explainer on YouTube ↗</a></div>
+    <div class="more" hidden>
+      <a class="watch-case" href="https://www.youtube.com/watch?v=1Qj3tlva0UU" target="_blank" rel="noopener noreferrer">
+        <img src="../stories/clocks.webp" loading="lazy" width="1280" height="720" alt="">
+        <span>Two cameras caught Gerald talking at 11:58. Is he guilty?<b>Watch his trial · 1:53 ↗</b></span>
+      </a>
+      <a href="https://www.youtube.com/shorts/LIss08kKvKc" target="_blank" rel="noopener noreferrer">Original Short ↗</a><a href="../town/">Play the mystery</a><a href="https://www.youtube.com/@theexplainer-d8h" target="_blank" rel="noopener noreferrer">The explainer ↗</a>
+    </div>
     <div class="copy" aria-live="polite" id="copy"></div>
   </section>
 </div>

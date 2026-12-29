@@ -11,9 +11,28 @@ const get=(key,fallback)=>{try{return localStorage.getItem('owr-1-'+key)??fallba
 const store=(key,value)=>{try{localStorage.setItem('owr-1-'+key,String(value))}catch{}};
 const format=n=>(n/1000).toFixed(2)+'s';
 const asWord=s=>s.slice(0,1)+s.slice(1).toLowerCase();
-const invitation=/^#(dash|leap|shield)-(\d{4,5})$/.exec(location.hash);
-const target=invitation&&Number(invitation[2])>=5000&&Number(invitation[2])<=48000
-    ?{word:invitation[1].toUpperCase(),score:Number(invitation[2])}:null;
+const {Session,parse}=window.RushChallenge;
+const demo='#shield-18175.r1.BrIDtIG9oIPQJiIKvIM3oNvIOrIPkIQ4iRfA';
+let target=parse(location.hash),session=null;
+let visibleReplay=get('replay','1')==='1';
+const fastest=new Map();
+function saved(power){
+  if(!fastest.has(power)){
+    const run=parse(get('best-'+power,''));
+    fastest.set(power,run?.word===power&&run.moves?run:null);
+  }
+  return fastest.get(power);
+}
+function rival(){
+  return target?.word===word?target:saved(word);
+}
+function showBest(){
+  const opponent=rival();
+  const shared=visibleReplay&&opponent?.moves&&opponent===target;
+  $('#best').textContent=shared?'Ghost · '+format(opponent.score):high?'Best '+format(high):'First run';
+  $('#best').classList.toggle('ghost',!!shared);
+}
+function ghost(){return visibleReplay&&session?.ghost||null}
 let high=Number(get('best',0));
 if(!(high>0&&high<48001))high=0;
 let word=target?.word||get('word','SHIELD');
@@ -62,11 +81,13 @@ function select(value){
   $('#power b').textContent=asWord(word);
   $('#power').setAttribute('aria-label','Use '+asWord(word));
   $('#start span').textContent=target?.word===word?'Beat '+format(target.score):'Start run';
+  showBest();
 }
 for(const b of all('[data-word]'))b.onclick=()=>{initiateFx();select(b.dataset.word);fx('tap')};
 const markers=all('#track b');
 markers.forEach((b,i)=>b.style.left=100*map.stops[i]/map.finish+'%');
 function resetInput(){
+  session?.clear();
   pressed.clear();holds.clear();
   for(const b of all('.down'))b.classList.remove('down');
 }
@@ -82,7 +103,7 @@ function transition(to){
   $('#count').hidden=to!=='count';$('#message').hidden=!game||!showing;
   if(!game)resetInput();
   if(modal){$('.ticket').scrollTop=0;$('.ticket').focus({preventScroll:true})}
-  if(menu)$('#best').textContent=high?'Best '+format(high):'First run';
+  if(menu)showBest();
   previous=0;refresh=true;
 }
 function notify(text,duration=1.35){
@@ -101,13 +122,19 @@ function prompt(kind,value){
 }
 function start(){
   if(locked)return;
-  initiateFx();fx('tap');store('word',word);resetInput();race=new window.RushRace(word,prompt);
+  initiateFx();fx('tap');store('word',word);resetInput();
+  session=new Session(word,prompt,rival());race=session.run;
   newBest=false;tip=0;ready=2.1;showing='';lastMessage=0;$('#count').textContent='2';
   $('#start').blur();$('#continue').blur();transition('count');hud();
 }
 function menu(){
-  resetInput();race=new window.RushRace(word);showing='';transition('menu');
+  resetInput();session=null;race=new window.RushRace(word);showing='';transition('menu');
+  const updated=parse(location.hash);
+  if(updated?.score!==target?.score||updated?.word!==target?.word||String(updated?.moves)!==String(target?.moves)){
+    target=updated;select(target?.word||word);
+  }
 }
+window.addEventListener('hashchange',()=>{if(state==='menu')menu()});
 function hud(){
   const $time=$('#timer');
   $time.textContent=race.timeLeft.toFixed(1);
@@ -115,6 +142,9 @@ function hud(){
   $('#stamp').textContent=race.stamps===3?'Board the train':race.stamps+' / 3 postmarks';
   $('#bonus').textContent=race.taken.size+' / 6 letters';
   $('#track i').style.width=Math.max(0,Math.min(100,100*race.d/map.finish))+'%';
+  const other=ghost(),pin=$('#ghost-marker');
+  pin.hidden=!other;
+  if(other)pin.style.left=(other.result?.won?100:Math.max(0,Math.min(100,100*other.d/map.finish)))+'%';
   markers.forEach((el,i)=>el.classList.toggle('got',i<race.stamps));
   const cooling=race.t<race.ready;
   $('#power').classList.toggle('hot',race.running);
@@ -125,6 +155,7 @@ function hud(){
 function dialog(tag,heading,ok,options={}){
   $('#kicker').textContent=tag;$('#heading').textContent=heading;$('#continue').textContent=ok;
   $('#instructions').hidden=!options.help;$('#receipt').hidden=!options.end;
+  $('#coach').hidden=state!=='menu';
   $('#back').hidden=!options.back;$('#share').hidden=!options.share;
   $('#back').textContent=options.end?'Change word':'End run';
   $('.more').hidden=!options.end;
@@ -140,12 +171,29 @@ function how(){
   if(state!=='menu')return;
   dialog('Field guide','How to play','Got it',{help:true});transition('help');
 }
+$('#ghost-toggle').checked=visibleReplay;
+$('#ghost-toggle').onchange=e=>{
+  visibleReplay=e.target.checked;store('replay',visibleReplay?'1':'0');
+  showBest();if(session)hud();
+};
+$('#coach').onclick=()=>{
+  if(state!=='help')return;
+  target=parse(demo);
+  if(!target)return;
+  visibleReplay=true;$('#ghost-toggle').checked=true;store('replay','1');
+  history.replaceState(null,'',demo);
+  select(target.word);menu();$('#start').focus({preventScroll:true});
+};
 function result(){
   const r=race.result;
   if(r.won&&(!high||r.score<high)){
     high=r.score;store('best',high);newBest=true;
   }
   const yes=r.won;
+  if(yes&&(!saved(word)||saved(word).score>r.score)){
+    const code=session.link(),record=parse(code);
+    if(record?.moves){fastest.set(word,record);store('best-'+word,code)}
+  }
   const challenge=target?.word===word&&yes;
   const title=challenge&&r.score<target.score?'Challenge won!':yes?'Train caught!':'Train departed';
   dialog(yes?(newBest?'New personal best':'All aboard'):'Last call',title,yes?'Race again':'Try again',
@@ -168,14 +216,15 @@ $('#pause').onclick=pause;$('#how').onclick=how;$('#back').onclick=menu;
 $('#continue').onclick=resume;$('#start').onclick=start;
 $('#share').onclick=async()=>{
   if(!race.result?.won)return;
-  const challenge='I caught the last train in One Word Rush. Can you beat '+format(race.result.score)+' with '+asWord(word)+'? https://nathanxing.me/rush/#'+word.toLowerCase()+'-'+race.result.score;
+  const code=session.link();
+  const message=code.includes('.r1.')?'Race my replay in One Word Rush.':'I caught the last train in One Word Rush.';
+  const challenge=message+' Can you beat '+format(race.result.score)+' with '+asWord(word)+'? https://nathanxing.me/rush/'+code;
   try{await navigator.clipboard.writeText(challenge);$('#share').textContent='Copied!';sharedTimer=setTimeout(()=>$('#share').textContent='Copy challenge',2000)}
   catch{$('#copy').textContent=challenge}
 };
 function doAction(k){
   if(state!=='race')return;
-  if(k==='power')race.use();
-  if(k==='jump')race.jump();
+  session.action(k);
 }
 for(const b of all('[data-down]')){
   b.addEventListener('pointerdown',e=>{
@@ -193,7 +242,7 @@ window.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return;
   const k=e.code;
   if(k==='Tab'&&!$('#modal').hidden){
-    const focusable=all('#modal button,#modal a').filter(n=>n.offsetWidth);
+    const focusable=all('#modal button,#modal a,#modal input').filter(n=>n.offsetWidth);
     const first=focusable[0],last=focusable.at(-1);
     if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('.ticket'))){e.preventDefault();last.focus()}
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
@@ -247,7 +296,7 @@ function frame(ms){
   }else if(state==='race'){
     const steer=Number(pressed.has('ArrowRight')||pressed.has('KeyD')||touchKey('right'))-
                 Number(pressed.has('ArrowLeft')||pressed.has('KeyA')||touchKey('left'));
-    race.step(elapsed,steer,pressed.has('ArrowDown')||pressed.has('KeyS'));
+    session.step(elapsed,steer,pressed.has('ArrowDown')||pressed.has('KeyS'));
     if(!tip&&race.d>30.8&&race.d<36.3){notify('Jump!',.32);tip=1}
     if(state==='race'&&ms-lastUi>=1000/30){lastUi=ms;hud()}
   }
@@ -256,7 +305,7 @@ function frame(ms){
   const redraw=state==='race'||state==='count'||refresh||
        (state==='menu'&&!motion.matches&&ms-lastRender>1000/18);
   if(redraw&&!document.hidden&&!locked){
-    view.draw(race,hero,heroTime,motion.matches);lastRender=ms;refresh=false;
+    view.draw(race,hero,heroTime,motion.matches,ghost());lastRender=ms;refresh=false;
   }
   requestAnimationFrame(frame);
 }

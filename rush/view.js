@@ -145,6 +145,7 @@ void main(){
   if(kind==7)c=mix(c,vec3(.47,.58,.72),.49);
   if(kind==8)c=texture(atlas,data.yz).rgb;
   if(kind==9)c=color;
+  if(kind==11)c=color*(.70+.24*day)+vec3(.43,.85,1.)*shine;
   if(kind!=1&&kind!=8&&kind!=9&&kind!=6){
     float lamp=1.-smoothstep(0.,13.,length(vec2(abs(point.x)-24.,mod(point.z-8.+28.,56.)-28.)));
     c+=lamp*vec3(.28,.14,.025)*(.42+.58*sky);
@@ -229,6 +230,13 @@ function graphics(canvas){
     shield:[[1,0,2,0,5.8,5.8,5.8,'8effde',1]],
     spark:[[0,0,0,0,.11,.1,1.36,'ffce61',1]],
     dot:[[1,0,0,0,.18,.18,.18,'fff4ad',1]]};
+  for(const part of ['body','feet','wings']){
+    store['replay'+part]=store[part].map(([shape,x,y,z,w,h,d,c,,rot])=>{
+      const shade=['14243a','172738','0a1730','a25432'].includes(c)?'1265ce':
+        ['ff9a38','ffab38','ef6342','ffc964'].includes(c)?'b9ffff':'50caff';
+      return [shape,x,y,z,w,h,d,shade,11,rot];
+    });
+  }
   const models=Object.fromEntries(Object.entries(store).map(([k,parts])=>[k,mesh(parts)]));
   const halos=[];
   for(const [shape,x,y,z,w,h,d,c,kind] of M.scene.city){
@@ -251,7 +259,7 @@ function graphics(canvas){
     if(alpha<1){gl.disable(gl.BLEND);gl.depthMask(true)}
   }
 
-  function draw(r,hero,time,reduced){
+  function draw(r,hero,time,reduced,ghost){
     const w=canvas.width,h=canvas.height;
     const ratio=w/h,portrait=ratio<.88;
     const t=hero?time:r.t;
@@ -305,6 +313,24 @@ function graphics(canvas){
       model('wings',...point(side*(.94+wave),1.18+wave,-.08),a-.1*side,s);
     }
     if(!hero){
+      if(ghost&&ghost.d>=r.d-3&&ghost.d<r.d+135){
+        // Fade the other courier away where the two runners overlap.
+        const gap=Math.hypot(ghost.x-x,ghost.d-r.d,ghost.y-r.y);
+        const opacity=Math.min(.44,Math.max(0,(gap-.9)*.18));
+        if(opacity>.015){
+          const spin=PI-ghost.facing,step=!reduced&&ghost.onFloor?sin(ghost.dust*15.5):0;
+          const gx=ghost.x,gy=ghost.y+Math.abs(step)*.115,gz=-ghost.d;
+          model('replaybody',gx,gy,gz,spin,1,opacity);
+          for(const side of [-1,1]){
+            const dz=.27+.43*step*side;
+            model('replayfeet',gx+cos(spin)*side*.49+sin(spin)*dz,gy+.025+Math.max(0,step*side)*.3,
+              gz+cos(spin)*dz-sin(spin)*side*.49,spin+.1*side,1,opacity);
+            const spread=ghost.onFloor ? .94 : 1.2;
+            model('replaywings',gx+cos(spin)*side*spread,gy+(ghost.onFloor?1.18:1.45),
+              gz-sin(spin)*side*spread,spin-.1*side,1,opacity);
+          }
+        }
+      }
       if(r.word==='SHIELD'&&r.running)model('shield',x,y,z,0,s,.27);
       if((speedBoost||r.word==='LEAP'&&r.running)&&!reduced){
         for(let j=0;j<10;j++){
@@ -325,7 +351,7 @@ function graphics(canvas){
 }
 function flat(canvas){
   const g=canvas.getContext('2d');
-  return (r,hero,time)=>{
+  return (r,hero,time,reduced,ghost)=>{
     const w=canvas.width,h=canvas.height;
     const size=Math.min(w/48,h/43),pos=hero?0:r.d,shift=hero?0:r.x*.48;
     const sx=x=>w*.5+(x-shift)*size;
@@ -358,6 +384,13 @@ function flat(canvas){
     const x=hero?w*.75:sx(r.x),y=hero?h*.5:sy(r.d);
     function oval(x,y,a,b,c){g.beginPath();g.ellipse(x,y,a,b,0,0,PI*2);g.fillStyle=c;g.fill()}
     let u=hero?size*4:size;
+    if(!hero&&ghost){
+      const px=sx(ghost.x),py=sy(ghost.d)-ghost.y*u*.72;
+      oval(px,py,1.28*u,1.5*u,'#5bcfffc2');
+      oval(px,py-1.31*u,.74*u,.4*u,'#dbffffdf');
+      oval(px,py-.56*u,.94*u,.94*u,'#125ebbcd');
+      oval(px,py-.67*u,.62*u,.62*u,'#71dbffff');
+    }
     oval(x,y,1.5*u,u,'#13253599');
     const j=y-r.y*u*.72;
     if(r.word==='SHIELD'&&r.running)oval(x,j,2.5*u,2.5*u,'#8dffd7aa');
