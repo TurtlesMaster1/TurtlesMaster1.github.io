@@ -124,6 +124,8 @@ body:has(dialog[open]){overflow:hidden}
 .result{max-width:680px;padding:2rem 0 3rem;flex:1;display:flex;align-items:center;justify-content:center}
 .solved h1{font-size:clamp(3.4rem,6.5vw,5.2rem);color:var(--gold)}
 .solved a{font-weight:700;color:var(--gold)}
+.solved .follow{margin:0;padding-top:.9rem;border-top:1px solid #fff4cf45;font-size:1.02rem;text-wrap:balance}
+.follow a{display:inline-block;padding:.45rem 0;line-height:1.4;text-underline-offset:.18em}
 .solved .small{font-size:.94rem;color:#e1e8ed}
 .actionrow{gap:.8rem;justify-content:center;flex-wrap:wrap}
 .reveal{border-bottom:1px solid #c8b797;padding-bottom:1rem;margin-bottom:1rem}
