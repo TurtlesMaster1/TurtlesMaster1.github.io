@@ -48,6 +48,18 @@ h1 em{font-style:normal;font-weight:780;color:var(--gold)}
 #choice{justify-content:center;gap:19px;margin-top:8px}
 #choice button{color:#195b5f;font-size:14px;font-weight:780;gap:6px;min-height:39px}
 #stories,#games,footer{max-width:1150px;margin-inline:auto}
+#cases{width:min(1090px,90%);margin:32px auto 0;display:grid;grid-template-columns:1.34fr 1fr;gap:22px 3.5%;scroll-margin-top:16px}
+#cases a{display:flex;align-items:center;gap:clamp(14px,1.6vw,24px)}
+#cases a:hover b{text-decoration:underline;text-underline-offset:4px}
+#cases img{width:42%;height:auto;border-radius:11px}
+#cases a:last-child img{width:18.5%}
+#cases h2{font-size:clamp(21px,2vw,28px);margin:6px 0;letter-spacing:-.035em}
+#cases p{font-size:15px;color:var(--muted);line-height:1.35;text-wrap:pretty}
+#cases b{display:flex;align-items:center;gap:7px;color:var(--gold);font-size:14px;margin-top:11px}
+#cases b svg{width:13px}
+@media(max-width:970px){#cases{width:94%}#cases p{font-size:14px}#cases a:first-child img{width:39%}#cases a:last-child img{width:22%}}
+@media(max-width:800px){#cases{grid-template-columns:1fr;margin-top:25px}#cases a:first-child img{width:min(42%,243px)}#cases a:last-child img{width:78px}#cases a{gap:18px}#cases h2{font-size:23px}}
+@media(max-width:500px){#cases{gap:15px}#cases a{gap:14px}#cases a:first-child img{width:39%}#cases a:last-child img{width:58px}#cases h2{font-size:20px;margin:4px 0}#cases p{display:none}#cases small{font-size:9px;letter-spacing:.06em}#cases b{font-size:12px;gap:4px;margin-top:7px}#cases b svg{width:11px}}
 .puzzle{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:20px;width:min(1090px,90%);margin:28px auto 0;border-block:1px solid var(--edge);padding:13px 0}
 .puzzle img{object-fit:cover;border-radius:8px}
 .puzzle strong{display:block;font:700 clamp(18px,1.65vw,23px)/1.18 var(--serif);letter-spacing:-.023em;margin-top:4px;text-wrap:pretty}
