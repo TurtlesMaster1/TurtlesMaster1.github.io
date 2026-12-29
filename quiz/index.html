@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b343e">
+<title>One Word Town • Two free logic puzzles for quiz night</title>
+<meta name="description" content="Can you spot the honest mouse and clear a duck accused of breaking the one-word rule? Try two quick logic puzzles online or print one sheet for quiz night. Animated answers by The explainer.">
+<link rel="canonical" href="https://nathanxing.me/quiz/">
+<meta property="og:title" content="Two mice lied. One duck is on trial. Can you solve both cases?">
+<meta property="og:description" content="Play One Word Town online or print one sheet for quiz night. Two cases and two animated answers.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nathanxing.me/stories/clocks.webp">
+<meta property="og:image:alt" content="Gerald the duck testifies in court next to the time 11:58 p.m.">
+<meta property="og:url" content="https://nathanxing.me/quiz/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../town/duck.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="../town/fonts/fraunces.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="quiz.css">
+<script defer src="check.js"></script>
+</head>
+<body>
+<nav aria-label="Explore">
+  <a class="brand" href="https://www.youtube.com/@theexplainer-d8h" target="_blank" rel="noopener noreferrer"><img src="../town/duck.svg" width="44" height="44" alt="">The explainer</a>
+  <a href="../stories/">All stories</a>
+  <a class="download" href="#print">Print a copy ↓</a>
+</nav>
+<main>
+<header>
+  <div>
+    <div class="brow"><span class="star">✦</span> Quiz night <i></i> Two cases <i></i> 5 minutes</div>
+    <h1>One Word Town</h1>
+    <p>Everyone gets <strong>one word a day.</strong> At midnight, the count resets. Solve both mysteries, then watch Gerald’s side of the story.</p>
+  </div>
+  <img class="badge" src="../town/duck.svg" alt="" width="130" height="130">
+</header>
+<div class="paper name"><span>Team name</span><i></i><span>Score</span><b>___ / 4</b></div>
+<article id="mice" aria-labelledby="box-title">
+  <div class="content">
+    <div class="brow">Case 01 <i></i> One point</div>
+    <h2 id="box-title">Two mice lied</h2>
+    <p>The baker hid her last cookie in one of three boxes. Each mouse named the box with the cookie. Exactly two of them lied.</p>
+    <div class="exhibits" aria-label="Witness statements">
+      <div><small>Mouse 1</small><strong>“Red.”</strong></div>
+      <div><small>Mouse 2</small><strong>“Blue.”</strong></div>
+      <div><small>Mouse 3</small><strong>“Blue.”</strong></div>
+    </div>
+    <fieldset><legend>Which box holds the cookie?</legend>
+      <div class="choices">
+       <label><input name="box" type="radio" value="blue">Blue</label>
+       <label><input name="box" type="radio" value="green">Green</label>
+       <label><input name="box" type="radio" value="red">Red</label>
+      </div>
+    </fieldset>
+  </div>
+  <a class="answer" href="https://www.youtube.com/shorts/bjIYFvI4bmE" target="_blank" rel="noopener noreferrer">
+    <img src="mice-code.svg" width="114" height="114" class="paper" alt="">
+    <span class="screen play" aria-hidden="true">▶</span><span><b>Watch the answer ↗</b><small>YouTube · 0:39</small></span>
+  </a>
+</article>
+<article id="clocks" aria-labelledby="time-title">
+  <div class="content">
+    <div class="brow">Case 02 <i></i> Three points</div>
+    <h2 id="time-title">Gerald’s midnight alibi</h2>
+    <p>Two cameras caught Gerald saying one word at the bakery and another at the station. Both recordings say <strong>Tuesday, 11:58 pm</strong>. Could he have followed the rule?</p>
+    <p>At exactly noon on Tuesday, the cameras showed the times below. Neither clock has gained or lost a second since.</p>
+    <div class="clocks">
+      <div>
+       <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28"/><path d="M30 5v4m25 21h-4M30 55v-4M5 30h4"/><path d="M30 30V16" stroke-width="4.8" transform="rotate(.5 30 30)"/><path class="minute" d="M30 30V9" transform="rotate(6 30 30)"/><circle class="dot" cx="30" cy="30" r="2.9"/></svg>
+       <span><small>Bakery</small><strong>12:01 pm</strong></span>
+      </div>
+      <div>
+       <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28"/><path d="M30 5v4m25 21h-4M30 55v-4M5 30h4"/><path d="M30 30V16" stroke-width="4.8" transform="rotate(-2 30 30)"/><path class="minute" d="M30 30V9" transform="rotate(-24 30 30)"/><circle class="dot" cx="30" cy="30" r="2.9"/></svg>
+       <span><small>Station</small><strong>11:56 am</strong></span>
+      </div>
+    </div>
+    <fieldset><legend>When did he really speak? <em>One point each</em></legend>
+      <div class="times">
+        <label>Bakery <input type="time" step="60" id="bakery" aria-label="Actual time at the bakery"><span class="paper">______ am / pm</span></label>
+        <label>Station <input type="time" step="60" id="station" aria-label="Actual time at the station"><span class="paper">______ am / pm</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="verdict"><legend>Did Gerald break the rule? <em>One point</em></legend>
+      <div class="choices">
+       <label><input type="radio" name="verdict" value="guilty">Guilty</label>
+       <label><input type="radio" name="verdict" value="innocent">Innocent</label>
+      </div>
+    </fieldset>
+  </div>
+  <a class="answer" href="https://www.youtube.com/watch?v=1Qj3tlva0UU" target="_blank" rel="noopener noreferrer">
+    <img src="clocks-code.svg" width="114" height="114" class="paper" alt="">
+    <span class="screen play" aria-hidden="true">▶</span><span><b>Watch the answer ↗</b><small>YouTube · 1:53</small></span>
+  </a>
+</article>
+<div class="screen" id="results" hidden>
+ <div class="actions"><button id="check" type="button">Check my answers</button><button id="reset" type="button">Start over</button></div>
+ <div id="score" role="status"></div>
+</div>
+<details class="screen" id="solutions">
+ <summary>Read both solutions</summary>
+ <h3>The honest mouse</h3>
+ <p>If the cookie were in the blue box, two mice would be telling the truth. If it were in the green one, all three would be lying. Only <b>red</b> leaves one honest mouse.</p>
+ <h3>Gerald’s alibi</h3>
+ <p>Subtract a minute from the fast bakery clock. Gerald spoke at <b>11:57 pm on Tuesday</b>. Add four minutes to the slow station clock and it’s <b>12:02 am on Wednesday</b>. He’s <b>innocent</b>. He got a new word at midnight.</p>
+ <p>That leaves him just five minutes to cross town. Both roads take longer. <a href="https://www.youtube.com/watch?v=1Qj3tlva0UU&amp;t=64s" rel="noopener noreferrer" target="_blank">Can you find the missing route? ↗</a></p>
+</details>
+<div class="paper foot"><span>Scan or tap each square for the animated answer.</span><a href="https://nathanxing.me/quiz/">nathanxing.me/quiz</a></div>
+<div class="paper credit"><a href="https://www.youtube.com/@theexplainer-d8h">The explainer on YouTube</a><a href="https://nathanxing.me/town/">Play another case at nathanxing.me/town</a></div>
+</main>
+<section class="screen take" id="print" aria-label="Take a copy">
+ <div><h2>Bring it to quiz night</h2><p>One page. No spoilers. Scan each answer with a phone.</p></div>
+ <div class="copies"><a href="One-Word-Town-Letter.pdf" download>US Letter ↓</a><a href="One-Word-Town-A4.pdf" download>A4 ↓</a><button id="share" type="button" hidden>Copy link</button></div>
+ <div id="notice" role="status"></div>
+</section>
+<footer class="screen"><a href="../town/">Play The 365th Cookie</a><a href="https://www.youtube.com/@theexplainer-d8h" target="_blank" rel="noopener noreferrer">Subscribe on YouTube ↗</a></footer>
+</body></html>
