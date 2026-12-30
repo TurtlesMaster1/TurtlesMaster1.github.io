@@ -42,6 +42,8 @@ h1 em{font-style:normal;font-weight:780;color:var(--gold)}
 .feature h2{font-size:clamp(25px,2.62vw,38px);letter-spacing:-.042em;margin:.35em 0 .36em}
 .feature p{font-size:clamp(15px,1.2vw,17px);color:#445361;max-width:54ch;text-wrap:pretty}
 .feature .eyebrow{font-size:11px;gap:9px;color:#8f4324}
+#companion{display:inline-block;margin-top:7px;padding:5px 0;color:#14605d;font-size:14px;font-weight:780;text-decoration:underline;text-underline-offset:3px}
+#companion:hover{color:var(--ink)}
 .actions{padding-right:clamp(24px,3.25vw,42px);min-width:0}
 .primary{border-radius:12px;background:#102b41;color:var(--cream);font-size:17px;font-weight:780;letter-spacing:-.02em;min-height:56px;padding:12px 20px;justify-content:center;gap:10px}
 .primary svg{color:var(--gold)}

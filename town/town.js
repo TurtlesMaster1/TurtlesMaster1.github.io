@@ -159,7 +159,7 @@ function ending(){
  <p>Gerald trips him. A three-tier birthday cake shoots out of the bakery’s new delivery cannon, sails over Dale and lands squarely on the mayor.</p>
  <img class="endingart" src="finale.webp" alt="Gerald watches the mayor balance three tiers of pink birthday cake on his head."><p>Under the icing, the mayor uses his one word for the day.</p><p><strong>“Again.”</strong></p>
  <p class="small">3 clues solved ${used?'· Hints used on '+used+(used===1?' clue':' clues'):'· No hints needed'}</p>
- <p class="follow">One cookie left. Three mice. Two liars.<br><a href="https://www.youtube.com/shorts/bjIYFvI4bmE" target="_blank" rel="noopener noreferrer">Solve the 39-second mystery on YouTube&nbsp;↗</a><br><a href="https://www.youtube.com/@theexplainer-d8h" target="_blank" rel="noopener noreferrer">Subscribe to The explainer&nbsp;↗</a><br><a href="/stories/">Pick one of 25 animated stories</a></p>
+ <p class="follow">One cookie left. Three mice. Two liars.<br><a href="https://www.youtube.com/shorts/bjIYFvI4bmE" target="_blank" rel="noopener noreferrer">Solve the 39-second mystery on YouTube&nbsp;↗</a><br><a href="https://www.youtube.com/@theexplainer-d8h" target="_blank" rel="noopener noreferrer">Subscribe to The explainer&nbsp;↗</a><br><a href="/stories/">Pick your next animated story</a></p>
  <p>Gerald has 48 seconds to catch the last train.<br><a href="/rush/">Race across town in One Word Rush</a></p>
  <div class="actionrow"><button class="gold" data-action="share">${icon('share')} Share the case</button><button class="ghost" data-action="kit">${icon('book')} Game night edition</button></div>
  <p class="small" id="share-note" role="status"></p>

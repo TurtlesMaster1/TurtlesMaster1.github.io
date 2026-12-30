@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b2d">
-<title>Impossible Towns | 25 stories and two mysteries by The explainer</title>
-<meta name="description" content="Try two One Word Town mysteries and pick a ticket to 25 animated stories by The explainer. Can you clear a duck caught talking twice at 11:58?">
+<title>Impossible Towns | 27 stories and two mysteries by The explainer</title>
+<meta name="description" content="Pick a ticket to 27 animated stories by The explainer. In One Word Town, a three-year-old is about to spend a thousand words at once.">
 <link rel="canonical" href="https://nathanxing.me/stories/">
 <meta property="og:title" content="Which impossible town would you visit?">
-<meta property="og:description" content="25 animated stories. Each town has one bizarre rule. Pick a ticket and follow Gerald.">
+<meta property="og:description" content="27 animated stories. Each town has one bizarre rule. Pick a ticket and follow Gerald.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nathanxing.me/stories/">
 <meta property="og:image" content="https://nathanxing.me/stories/ticket.webp">
@@ -17,8 +17,8 @@
 <link rel="icon" type="image/svg+xml" href="../town/duck.svg">
 <link rel="preload" as="font" type="font/woff2" href="../town/fonts/fraunces.woff2" crossorigin>
 <link rel="preload" as="image" href="ticket.webp">
-<link rel="stylesheet" href="stories.css">
-<script src="stories.js" defer></script>
+<link rel="stylesheet" href="stories.css?v=27">
+<script src="stories.js?v=27" defer></script>
 </head>
 <body>
 <svg class="sprites" aria-hidden="true">
@@ -32,7 +32,7 @@
 <main>
 <section id="postcard" aria-labelledby="title">
   <div class="intro">
-    <p class="eyebrow"><span>✦</span> 25 animated stories</p>
+    <p class="eyebrow"><span>✦</span> 27 animated stories</p>
     <h1 id="title">Impossible<br><em>Towns</em></h1>
     <p>Every town has one strange rule.<br>Which will you break first?</p>
   </div>
@@ -43,6 +43,7 @@
     <div class="eyebrow">Your ticket <span>·</span> <span id="line">Big secrets</span></div>
     <h2>You only get one word a day</h2>
     <p>A whole year of silence buys 365 words for the girl at the bakery. The speech is ready. What could go wrong?</p>
+    <a id="companion" href="https://www.youtube.com/shorts/mOiWwhskX1I" target="_blank" rel="noopener noreferrer">Watch his brother’s first words ↗</a>
   </div>
   <div class="actions"><a class="primary" id="watch" href="https://www.youtube.com/shorts/LIss08kKvKc" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#triangle"/></svg>Watch on YouTube</a>
     <div id="choice" hidden><button type="button" id="pick"><svg aria-hidden="true"><use href="#shuffle"/></svg>Surprise me</button><button id="send" type="button"><svg aria-hidden="true"><use href="#link"/></svg>Copy link</button></div>
@@ -65,22 +66,38 @@
   <div class="listing"><div><p class="eyebrow">The departure board</p><h2 id="collection">Pick a town</h2></div>
     <label hidden id="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" maxlength="80" name="story" placeholder="Find a story" aria-label="Find a story"></label></div>
   <div class="filters" role="group" aria-label="Story themes" hidden>
-    <button data-filter="all" aria-pressed="true">All 25</button>
+    <button data-filter="all" aria-pressed="true">All 27</button>
     <button data-filter="secrets" aria-pressed="false">Big secrets</button>
     <button data-filter="after-dark" aria-pressed="false">After dark</button>
     <button data-filter="time" aria-pressed="false">Time trouble</button>
     <button data-filter="duty" aria-pressed="false">Odd jobs</button>
     <button data-filter="away" aria-pressed="false">Far from home</button>
   </div>
-  <div class="guide"><span id="matches" role="status">25 stories</span><span>Videos open on YouTube ↗</span></div>
+  <div class="guide"><span id="matches" role="status">27 stories</span><span>Videos open on YouTube ↗</span></div>
   <ol>
-      <li data-theme="secrets" data-n="03">
+      <li data-theme="secrets" data-n="03" data-pair="26" data-invite="Watch his brother’s first words">
         <a class="watch" href="https://www.youtube.com/shorts/LIss08kKvKc" target="_blank" rel="noopener noreferrer">
           <span class="index" aria-hidden="true">03</span>
           <span class="blurb"><small>Big secrets</small><b>You only get one word a day</b><span>A whole year of silence buys 365 words for the girl at the bakery. The speech is ready. What could go wrong?</span></span>
           <span class="play" aria-label="Watch on YouTube"><svg aria-hidden="true"><use href="#triangle"/></svg></span>
         </a>
         <button class="copy" type="button" aria-label="Copy ticket for You only get one word a day" title="Copy a ticket to this story" hidden><svg aria-hidden="true"><use href="#link"/></svg></button>
+      </li>
+      <li data-theme="secrets" data-n="26" data-pair="03" data-invite="Watch the original one-word story">
+        <a class="watch" href="https://www.youtube.com/shorts/mOiWwhskX1I" target="_blank" rel="noopener noreferrer">
+          <span class="index" aria-hidden="true">26</span>
+          <span class="blurb"><small>Big secrets</small><b>My little brother saved his first thousand words</b><span>One word a day. Three years of silence. Everyone at the birthday party wants to hear his first word. I wish he’d stop at one.</span></span>
+          <span class="play" aria-label="Watch on YouTube"><svg aria-hidden="true"><use href="#triangle"/></svg></span>
+        </a>
+        <button class="copy" type="button" aria-label="Copy ticket for My little brother saved his first thousand words" title="Copy a ticket to this story" hidden><svg aria-hidden="true"><use href="#link"/></svg></button>
+      </li>
+      <li data-theme="time" data-n="27">
+        <a class="watch" href="https://www.youtube.com/shorts/WBC1WBYocaA" target="_blank" rel="noopener noreferrer">
+          <span class="index" aria-hidden="true">27</span>
+          <span class="blurb"><small>Time trouble</small><b>In this town, everything you lose comes back</b><span>Dale’s train of thought is waiting on platform four. At the lost and found, a little boy at counter six is wearing my old shoes.</span></span>
+          <span class="play" aria-label="Watch on YouTube"><svg aria-hidden="true"><use href="#triangle"/></svg></span>
+        </a>
+        <button class="copy" type="button" aria-label="Copy ticket for In this town, everything you lose comes back" title="Copy a ticket to this story" hidden><svg aria-hidden="true"><use href="#link"/></svg></button>
       </li>
       <li data-theme="duty" data-n="05">
         <a class="watch" href="https://www.youtube.com/shorts/rW8Xya6j-tE" target="_blank" rel="noopener noreferrer">
@@ -275,7 +292,7 @@
         <button class="copy" type="button" aria-label="Copy ticket for Everybody is famous except me" title="Copy a ticket to this story" hidden><svg aria-hidden="true"><use href="#link"/></svg></button>
       </li>
   </ol>
-  <div id="none" hidden><p>No towns match that search.</p><button type="button" id="reset">Show all 25</button></div>
+  <div id="none" hidden><p>No towns match that search.</p><button type="button" id="reset">Show all 27</button></div>
 </section>
 <a class="puzzle" href="../puzzles/#boxes">
   <img src="../puzzles/desk.webp" loading="lazy" width="120" height="70" alt="">

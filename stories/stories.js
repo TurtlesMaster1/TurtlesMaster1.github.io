@@ -39,6 +39,13 @@
     $('.feature p').textContent=t.hook;
     $('#watch').href=t.anchor.href;
     $('#watch').setAttribute('aria-label','Watch “'+t.title+'” on YouTube');
+    const pair=catalog.find(story=>story.num===t.row.dataset.pair);
+    const companion=$('#companion');
+    if(companion)companion.hidden=!pair;
+    if(companion&&pair){
+      companion.href=pair.anchor.href;
+      companion.textContent=t.row.dataset.invite+' ↗';
+    }
     for(const item of catalog)item.row.classList.toggle('chosen',item===t);
   }
   function choose(){
